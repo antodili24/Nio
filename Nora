@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ti ricordi quel binario?</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url('https://images.unsplash.com/photo-1545249390-d5f406f958c9?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+    background-size: cover;
+  }
+
+  .box {
+    background: rgba(255,255,255,0.95);
+    padding: 30px 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    max-width: 90%;
+    width: 400px;
+    display: none;
+    animation: fadeIn 0.8s forwards;
+  }
+
+  .box.active { display: block; }
+
+  h1 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  button {
+    padding: 10px 25px;
+    font-size: 1em;
+    border: none;
+    border-radius: 10px;
+    background: #1e90ff;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+  }
+
+  button:hover { background: #1c86ee; }
+
+  p { color: #555; margin-top: 10px; }
+
+  @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+  /* Picker stile slot singolo numero */
+  .picker-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .picker {
+    width: 80px;
+    height: 40px; /* un numero visibile */
+    overflow-y: scroll;
+    border: 2px solid #1e90ff;
+    border-radius: 10px;
+    background: white;
+    scroll-snap-type: y mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .picker div {
+    height: 40px; /* singolo numero */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    scroll-snap-align: center;
+    font-size: 1.5em;
+  }
+
+  .picker::-webkit-scrollbar { display: none; }
+  .picker { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Box lettera con colore caldo */
+  #letterBox {
+    background-color: #FFDAB9; /* pesca tenue, caldo ma soft */
+    color: #3b1e00;
+    text-align: left;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  #letterBox p {
+    margin-bottom: 1em;
+    line-height: 1.5em;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Step 1: Password -->
+<div id="step1" class="box active">
+  <h1>Ti ricordi quel binario?</h1>
+  <input type="password" id="passwordBinario" placeholder="Inserisci la password">
+  <br>
+  <button id="btnBinario">Accedi</button>
+  <p id="errorBinario"></p>
+</div>
+
+<!-- Step 2: Picker scrollabile -->
+<div id="step2" class="box">
+  <h1>Se sì, allora… che giorno era?</h1>
+  <div class="picker-container">
+    <div id="pickerGiorno" class="picker"></div>
+    <div id="pickerMese" class="picker"></div>
+    <div id="pickerAnno" class="picker"></div>
+  </div>
+  <button id="btnData">Conferma</button>
+  <p id="errorGiorno"></p>
+</div>
+
+<!-- Step 3: Lettera -->
+<div id="letterBox" class="box">
+  <h1>La tua lettera</h1>
+  <p>Mi diverto a fare queste cose e so che possono far sorridere anche un po’ a te.</p>
+  <p>Comunque, devo dirti la verità nora mia, non me la sto vivendo male, non mi dispero sui cuscini, e non ho smesso di mangiare. Si ok, sono passati due giorni, ma ti scrivo perché a me sembra un eternità, mi sembra che il tempo abbia perso valore da quando ti ho vista chiudere il portone di casa tua per l’ultima volta.</p>
+  <p>La notte dormo si, ma nei miei sogni appari tu, senza parole, mi guardi e non dici nulla, nel silenzio della notte c’é ancora più silenzio soprattutto se é il tuo, e sento tutte le rifrazioni, tutti gli sbagli commessi che mi hanno portato fino qui.</p>
+  <p>I miei sbagli li riconosco, so quanto pesano e quanto hanno logorato la relazione, ho realizzato che le mie parole a volte erano aria e le mie promesse fragili più di quanto possa esserlo la promessa stessa.</p>
+  <p>Ho imparato che serve pragmatismo in tutto, e che la verità sbattuta in faccia é molto meglio dell’ omissione, é molto meglio di essere vigliacchi.</p>
+  <p>Ho imparato anche però che la pace e la tranquillità hanno un sapore diverso ora, a volte non ti nascondo che la tua sofferenza emotiva gravava anche su di me, mi rendeva più spento di quanto non lo fossi prima, certe volte mi riusciva difficile capire la tua rabbia improvvisa.</p>
+  <p>All’inizio era tutto più semplice, vi é la novità, lo scoprirsi e il cercare di scavarci a fondo per capire quanto buio può essere ridato alla luce.</p>
+  <p>Noi due fin da subito ci eravamo prefissato l’obiettivo di migliorarci, ma se non lo abbiamo fatto é perché evidentemente eravamo all’inizio, e a questi problemi abbiamo dato davvero poco peso. Però andando avanti i problemi riemergono, e sono riemersi, ancora più forti di prima. Ci hanno annebbiati e reso la relazione priva di comprensioni reciproche tanto da “amarci per abitudine”. Oltre a ciò si sommano gli errori. E tutto é precipitato, tutte le promesse sono state cancellato, tutto spazzato via, come se il nostro tempo fosse così fuori luogo da disconoscerci nel giro di due giorni.</p>
+  <p>Io comunque so chi ho perso, so chi sei, so quanto ti ho amato, il tuo sorriso non me lo scordo, e neanche la tua risata pazza, sincera e un po’ isterica.</p>
+  <p>Non ti scrivo perché non so come te la vivi, e non so se possa farti così piacere ricevere un mio messaggio.</p>
+  <p>Dopo questo ti prometto che ti lascerò concentrare nel tuo studio e ognuno sarà libero, come lo eravamo prima, di proseguire per la sua strada.</p>
+  <p>Però promettimi, che qualsiasi cosa accada nella tua vita, tu la prenderai con il giusto peso che merita, che non verserai una lacrima in più di quanto in realtà ce ne sia bisogno.</p>
+  <p>La vita é un gioco, con le sue responsabilità e le sue regole non scritte, ma é un gioco, vivila con la giusta leggerezza ma allo stesso tempo con il giusto impegno e vedi che tutto avrà colori diversi, se non nuovi.</p>
+  <p>Comunque, io ci sono sempre.<br>Nio</p>
+</div>
+
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const step1 = document.getElementById('step1');
+  const step2 = document.getElementById('step2');
+  const letterBox = document.getElementById('letterBox');
+  const errorBinario = document.getElementById('errorBinario');
+  const errorGiorno = document.getElementById('errorGiorno');
+
+  const btnBinario = document.getElementById('btnBinario');
+  const btnData = document.getElementById('btnData');
+
+  btnBinario.addEventListener('click', () => {
+    const input = document.getElementById('passwordBinario').value;
+    if(input === "19"){
+      step1.classList.remove('active');
+      step2.classList.add('active');
+    } else {
+      errorBinario.textContent = "Me sa proprio di no";
+    }
+  });
+
+  const pickerGiorno = document.getElementById('pickerGiorno');
+  const pickerMese = document.getElementById('pickerMese');
+  const pickerAnno = document.getElementById('pickerAnno');
+
+  for(let i=1;i<=31;i++){
+    const div = document.createElement('div'); div.textContent=i; pickerGiorno.appendChild(div);
+  }
+  const mesi = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+  mesi.forEach((m,i)=>{
+    const div = document.createElement('div'); div.textContent=m; div.dataset.mese=i+1; pickerMese.appendChild(div);
+  });
+  for(let i=2024;i<=2026;i++){
+    const div = document.createElement('div'); div.textContent=i; pickerAnno.appendChild(div);
+  }
+
+  function getSelected(picker){
+    const rect = picker.getBoundingClientRect();
+    const centerY = rect.top + rect.height/2;
+    let closest = picker.children[0];
+    let minDist = Math.abs(centerY - (closest.getBoundingClientRect().top + closest.getBoundingClientRect().height/2));
+    Array.from(picker.children).forEach(c=>{
+      const dist = Math.abs(centerY - (c.getBoundingClientRect().top + c.getBoundingClientRect().height/2));
+      if(dist < minDist){minDist = dist; closest=c;}
+    });
+    return closest;
+  }
+
+  btnData.addEventListener('click', ()=>{
+    const giorno = getSelected(pickerGiorno).textContent;
+    const mese = getSelected(pickerMese).dataset.mese;
+    const anno = getSelected(pickerAnno).textContent;
+
+    if(giorno=="30" && mese=="11" && anno=="2024"){
+      step2.classList.remove('active');
+      letterBox.classList.add('active');
+    } else {
+      errorGiorno.textContent = "Me sa proprio di no";
+    }
+  });
+});
+</script>
+
+</body>
+</html>
